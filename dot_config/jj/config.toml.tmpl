@@ -38,6 +38,7 @@ backend = "gpg"
 eol-conversion = "input"
 
 [aliases]
+cp = ["duplicate", "-o", "@-"]
 incoming = ["log", "-r", "@..trunk()"]
 outgoing = ["log", "-r", "trunk()..@"]
 
