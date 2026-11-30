@@ -1,26 +1,14 @@
 powershell:
   aliases:
-    bc: BComp.exe
-    cz: chezmoi
-    cza: cz apply
-    czc: cd $(cz source-path)
-    czd: cz diff
-    cze: nvim --cmd "cd $(cz source-path)"
-    czea: cze --apply
-    czew: cze --watch
     czf: Edit-ChezmoiFile
     czs: Save-Chezmoi
     czu: Update-Chezmoi
-    czua: czu --apply
-    dc: docker compose
-    dcd: dc down
-    dcu: dc up
-    gradle: .\gradlew
+    gbas: Get-BrAzSubscription
+    gbar: Get-BrAzResource
+    obap: Open-BrAzPortalTab
     sas: Switch-AzSubscription
-    x: exa --git --group-directories-first --header
-    xl: x --long
-    xlt: xl --tree
-    xt: x --tree
+    sco: Show-ConsoleObject
+    sct: Show-ConsoleTable
   commands:
     noninteractive:
     interactive:
@@ -43,7 +31,26 @@ powershell:
     - "$env:LOCALAPPDATA\\Programs\\Beyond Compare 5"
     - "$env:LOCALAPPDATA\\Python\\bin"
   resources:
+  - ConsoleMonster
   - Microsoft.PowerShell.SecretManagement
   - Microsoft.PowerShell.SecretStore
   - NerdFonts
   - PSFzf
+  shortcuts:
+    bc: BComp.exe
+    cz: chezmoi
+    cza: cz apply
+    czc: cd $(cz source-path)
+    czd: cz diff
+    cze: nvim --cmd "cd $(cz source-path)"
+    czea: cze --apply
+    czew: cze --watch
+    czua: czu --apply
+    dc: docker compose
+    dcd: dc down
+    dcu: dc up
+    gradle: .\gradlew
+    x: exa --git --group-directories-first --header
+    xl: x --long
+    xlt: xl --tree
+    xt: x --tree

@@ -35,9 +35,9 @@ Get-PSResourceRepository | Out-Null
 
 Set-PSResourceRepository -Name PSGallery -Trusted
 
-foreach ($resources in $resources) {
-  if (-not (Get-InstalledPSResource -Name $module -ErrorAction Ignore)) {
-    Install-PSResource -Repository PSGallery -Name $resource -Force -ErrorAction Stop
+foreach ($resource in $resources) {
+  if (-not (Get-InstalledPSResource -Name $resource -ErrorAction Ignore)) {
+    Install-PSResource -Repository PSGallery -Name $resource -ErrorAction Stop
   }
 }
 {{ end -}}

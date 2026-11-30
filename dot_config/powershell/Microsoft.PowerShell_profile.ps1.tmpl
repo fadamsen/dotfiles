@@ -19,9 +19,16 @@ $env:PATH += "$pathSeparator{{ . }}"
 # Include functions
 . "$PSScriptRoot\functions.ps1"
 
-# Create alias functions
-{{ range $alias, $expr := .powershell.aliases -}}
-function {{ $alias }} { {{ $expr }} @args }
+# Create aliases
+{{ range $name, $value := .powershell.aliases -}}
+Set-Alias -Name {{ $name }} -Value {{ $value }}
+{{ end }}
+
+{{- "\n" -}}
+
+# Create shortcuts
+{{ range $shortcut, $expr := .powershell.shortcuts -}}
+function {{ $shortcut }} { {{ $expr }} @args }
 {{ end }}
 
 {{- "\n" -}}
