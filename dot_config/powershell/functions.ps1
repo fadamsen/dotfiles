@@ -578,6 +578,36 @@ function Switch-AzSubscription {
 
 #endregion
 
+#region Obsidian
+
+function Join-DailyNote {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param (
+        [Parameter()]
+        [string] $Prefix
+    )
+
+    $files = Get-ChildItem -Recurse -File -Filter "$Prefix*.md" | Sort-Object -Property BaseName
+
+    $content = foreach ($file in $files) {
+        $title = $file.BaseName
+        $text = Get-Content -Raw $file
+
+        $trimmed = (
+            $text `
+                -creplace '(?m)\A---\r?\n[\s\S]*?^---(?:\r?\n|\z)' `
+                -creplace '(?ms)^> \[!calendar\] Past years\r?$.*\z'
+        ).Trim()
+
+        "# $title`n$trimmed"
+    }
+
+    [string]::Join("`n`n---`n`n", $content)
+}
+
+#endregion
+
 #region Windows
 
 function Set-ClipboardHtml {
