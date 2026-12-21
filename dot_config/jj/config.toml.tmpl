@@ -25,7 +25,6 @@ trust-exit-code = true
 
 [git]
 private-commits = "description('wip:*')"
-sign-on-push = true
 
 {{ if .vcsSignCommits -}}
 [signing]
@@ -50,6 +49,7 @@ outgoing = ["log", "-r", "trunk()..@"]
 
 [revsets]
 bookmark-advance-to = 'closest_pushable(@)'
+git-sign-on-push = "~signed() & mine()"
 
 [template-aliases]
 'format_short_signature(signature)' = '''
