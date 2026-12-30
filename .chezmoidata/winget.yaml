@@ -16,6 +16,7 @@ winget:
   - Microsoft.PowerShell
   - Microsoft.PowerToys
   - Microsoft.VCRedist.2015+.x64
+  - Microsoft.VisualStudioCode
   - Python.PythonInstallManager
   - ScooterSoftware.BeyondCompare.5
   - jj-vcs.jj
